@@ -1,0 +1,18 @@
+#! /bin/bash
+
+set -eu
+
+  if [ "${1}" = "--help" ] || [ "${1:-}" = "-h" ] ; then
+    echo "Script initialisant un script"
+    echo ""
+    echo "init-script-template NAME [DIR]"
+   exit 0
+  fi
+
+  name=$1
+  install_dir=${2:-$PWD}
+  BASE_DIR=$(readlink -f "$(dirname "${BASH_SOURCE}")/..")
+  cp $BASE_DIR/script.sh.template $install_dir/$name.sh
+  sed -i "s/SCRIPT_NAME/$name\.sh/g" $install_dir/$name.sh
+  chmod +x $install_dir/$name.sh
+  cp $BASE_DIR/scripts/setup $install_dir/setup
